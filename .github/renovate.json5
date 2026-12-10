@@ -76,7 +76,7 @@
     {
       description: "Custom versioning for Kustomize",
       matchPackageNames: ["kubernetes-sigs/kustomize"],
-      extractVersion: "^v(?<version>.*)$",
+      extractVersion: "^kustomize/v(?<version>.*)$",
     },
     {
       description: "Custom versioning for K3s",
