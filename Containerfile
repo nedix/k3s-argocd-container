@@ -102,8 +102,6 @@ COPY --link --from=kfilt /build/kfilt/kfilt /usr/bin/kfilt
 COPY --link --from=kubectl /build/kubectl/kubectl /usr/bin/kubectl
 COPY --link --from=kustomize /build/kustomize/kustomize /usr/bin/kustomize
 
-COPY /rootfs/ /
-
 ARG K3S_VERSION
 ENV ENV="/etc/profile"
 ENV K3S_VERSION="$K3S_VERSION"
@@ -113,6 +111,8 @@ RUN apk add \
         docker-engine \
         fuse3 \
         git-daemon
+
+COPY /rootfs/ /
 
 ENTRYPOINT ["/entrypoint.sh"]
 
