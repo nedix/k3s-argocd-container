@@ -4,4 +4,6 @@
 
 mkdir -p $(dirname "$KUBECONFIG")
 
-docker cp "k3s:${KUBECONFIG}" "${KUBECONFIG}"
+until docker cp "k3s:${KUBECONFIG}" "$KUBECONFIG"; do
+    sleep 1
+done
