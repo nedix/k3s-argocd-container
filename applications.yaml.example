@@ -1,7 +1,7 @@
-applications:
-  - name: example
+kustomizations:
+  - name: kustomize-guestbook
     namespace: example
     source:
-      repoUrl: git://k8sage/applications/example/
+      repoUrl: https://github.com/argoproj/argocd-example-apps.git
       targetRevision: HEAD
       path: kustomize-guestbook
