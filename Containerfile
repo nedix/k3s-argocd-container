@@ -48,7 +48,7 @@ WORKDIR /build/argo-cd/
 ARG ARGO_CD_VERSION
 
 RUN . /build/.env \
-    && wget -qo argocd "https://github.com/argoproj/argo-cd/releases/download/v${ARGO_CD_VERSION}/argocd-linux-${ARCHITECTURE}" \
+    && wget -qO argocd "https://github.com/argoproj/argo-cd/releases/download/v${ARGO_CD_VERSION}/argocd-linux-${ARCHITECTURE}" \
     && chmod +x argocd
 
 FROM build-base AS helm
@@ -69,7 +69,7 @@ WORKDIR /build/kfilt/
 ARG KFILT_VERSION
 
 RUN . /build/.env \
-    && wget -qo kfilt "https://github.com/ryane/kfilt/releases/download/v${KFILT_VERSION}/kfilt_linux_${ARCHITECTURE}"  \
+    && wget -qO kfilt "https://github.com/ryane/kfilt/releases/download/v${KFILT_VERSION}/kfilt_linux_${ARCHITECTURE}"  \
     && chmod +x kfilt
 
 FROM build-base AS kubectl

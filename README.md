@@ -10,7 +10,7 @@ Enables running infrastructure code locally for developers.
 ### 1. Configure the `applications.yaml` file
 
 ```shell
-wget -O applications.yaml https://github.com/nedix/k3s-argocd-container/applications.yaml.example
+wget -qO applications.yaml https://github.com/nedix/k3s-argocd-container/applications.yaml.example
 ```
 
 
