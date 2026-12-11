@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
 : ${K8SAGE_IP:="$(ip route | awk '/eth0/ && /src/ { print $NF }')"}
-: ${K8SAGE_K3S_IP:="$(docker inspect --format '{{ .NetworkSettings.IPAddress }}' k3s)"}
+: ${K8SAGE_K3S_IP:="$(docker inspect --format '{{ range .NetworkSettings.Networks }}{{ .IPAddress }}{{ end }}' k3s)"}
 
 while ! kubectl get configmap --namespace kube-system coredns 1> /dev/null 2> /dev/null; do
     sleep 1
