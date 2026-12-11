@@ -9,7 +9,7 @@ helmCharts:
     releaseName: external-secrets
     repo: https://charts.external-secrets.io
     valuesFile: config/values.yaml
-    version: 0.17.0
+    version: 2.15.0
 
 resources:
   - resources/namespace.yaml

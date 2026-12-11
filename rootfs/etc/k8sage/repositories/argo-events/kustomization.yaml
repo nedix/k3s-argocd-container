@@ -9,7 +9,7 @@ helmCharts:
     releaseName: argo-events
     repo: https://argoproj.github.io/argo-helm
     valuesFile: config/values.yaml
-    version: 2.4.15
+    version: 2.4.28
 
 resources:
   - resources/namespace.yaml

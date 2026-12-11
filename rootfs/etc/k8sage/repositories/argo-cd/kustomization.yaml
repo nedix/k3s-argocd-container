@@ -9,7 +9,7 @@ helmCharts:
     releaseName: argo-cd
     repo: https://argoproj.github.io/argo-helm
     valuesFile: config/values.yaml
-    version: 8.0.1
+    version: 10.20.9
 
 resources:
   - resources/ingress.yaml

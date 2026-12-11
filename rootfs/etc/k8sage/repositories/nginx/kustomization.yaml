@@ -9,7 +9,7 @@ helmCharts:
     releaseName: nginx
     repo: https://kubernetes.github.io/ingress-nginx
     valuesFile: config/values.yaml
-    version: 4.12.2
+    version: 4.15.1
 
 resources:
   - resources/namespace.yaml

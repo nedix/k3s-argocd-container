@@ -9,7 +9,7 @@ helmCharts:
     releaseName: argo-workflows
     repo: https://argoproj.github.io/argo-helm
     valuesFile: config/values.yaml
-    version: 0.45.14
+    version: 2.0.21
 
 resources:
   - resources/ingress.yaml

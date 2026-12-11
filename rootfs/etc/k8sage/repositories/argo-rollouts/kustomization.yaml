@@ -9,7 +9,7 @@ helmCharts:
     releaseName: argo-rollouts
     repo: https://argoproj.github.io/argo-helm
     valuesFile: config/values.yaml
-    version: 2.39.5
+    version: 2.43.12
 
 resources:
   - resources/namespace.yaml
