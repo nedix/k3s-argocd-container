@@ -5,6 +5,7 @@ configs:
     kustomize.buildOptions: "--enable-helm --enable-alpha-plugins"
   params:
     server.basehref: /argo-cd
+    server.rootpath: /argo-cd
     server.disable.auth: true
     server.insecure: true
   secret:
