@@ -14,4 +14,4 @@ redis:
   enabled: true
 
 worker:
-  enabled: false
+  enabled: true
