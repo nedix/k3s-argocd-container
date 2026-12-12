@@ -4,6 +4,7 @@ setup:
 
 destroy:
 	-@docker rm -fv k8sage
+	@rm -f kubeconfig.yaml
 
 up: HTTP_PORT  = "80"
 up: HTTPS_PORT = "443"

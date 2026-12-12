@@ -5,3 +5,7 @@
 while ! docker stats --no-stream k3s 1> /dev/null 2> /dev/null; do
     sleep 1
 done
+
+while ! docker exec k3s cat "$KUBECONFIG" 1> /dev/null 2> /dev/null; do
+    sleep 1
+done
