@@ -3,11 +3,9 @@ kind: Ingress
 
 metadata:
   name: argo-cd-server
-  annotations:
-    nginx.ingress.kubernetes.io/ssl-redirect: "false"
 
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   rules:
     - http:
         paths:

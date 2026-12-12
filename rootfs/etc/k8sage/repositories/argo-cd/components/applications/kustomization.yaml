@@ -8,4 +8,3 @@ resources:
   - argo-workflows-application.yaml
   - authentik-application.yaml
   - external-secrets-application.yaml
-  - nginx-application.yaml

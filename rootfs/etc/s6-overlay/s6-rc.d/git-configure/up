@@ -51,10 +51,3 @@
     git add .
     git -c user.name="$GIT_USER" -c user.email="$GIT_EMAIL" commit -m "Initial commit"
 }
-
-{
-    cd /etc/k8sage/repositories/nginx/
-    git init -b main
-    git add .
-    git -c user.name="$GIT_USER" -c user.email="$GIT_EMAIL" commit -m "Initial commit"
-}

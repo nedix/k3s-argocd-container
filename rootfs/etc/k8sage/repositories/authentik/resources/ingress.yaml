@@ -3,12 +3,9 @@ kind: Ingress
 
 metadata:
   name: authentik-server
-  annotations:
-    nginx.ingress.kubernetes.io/preserve-trailing-slash: "false"
-    nginx.ingress.kubernetes.io/ssl-redirect: "false"
 
 spec:
-  ingressClassName: nginx
+  ingressClassName: traefik
   rules:
     - http:
         paths:

@@ -27,8 +27,6 @@ spec:
       server: "*"
     - namespace: "!external-secrets"
       server: "*"
-    - namespace: "!nginx"
-      server: "*"
     - namespace: "*"
       server: "*"
   clusterResourceWhitelist:

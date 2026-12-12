@@ -14,7 +14,6 @@ spec:
     - git://k8sage/argo-workflows/
     - git://k8sage/authentik/
     - git://k8sage/external-secrets/
-    - git://k8sage/nginx/
   destinations:
     - namespace: "argo-cd"
       server: "*"
@@ -27,8 +26,6 @@ spec:
     - namespace: "authentik"
       server: "*"
     - namespace: "external-secrets"
-      server: "*"
-    - namespace: "nginx"
       server: "*"
   clusterResourceWhitelist:
     - group: "*"
