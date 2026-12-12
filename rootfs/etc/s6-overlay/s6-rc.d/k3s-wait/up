@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
 
+: ${KUBECONFIG}
+
 while ! docker stats --no-stream k3s 1> /dev/null 2> /dev/null; do
     sleep 1
 done

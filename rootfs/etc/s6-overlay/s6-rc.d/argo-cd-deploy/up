@@ -1,6 +1,8 @@
 #!/usr/bin/env sh
 
-set -ex
+: ${KUBECONFIG}
+
+set -e
 
 TEMP_FILE="$(mktemp)"
 

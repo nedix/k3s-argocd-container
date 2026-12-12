@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
 
+: ${KUBECONFIG}
+
 while ! kubectl rollout status --namespace argo-cd deployment argo-cd-repo-server 1> /dev/null 2> /dev/null; do
     sleep 1
 done
