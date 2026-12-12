@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-: ${GIT_EMAIL:="git@k8sage"}
+: ${GIT_EMAIL:="k8sage@localhost"}
 : ${GIT_USER:="k8sage"}
 
 {
