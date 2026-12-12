@@ -19,7 +19,7 @@ spec:
               pathParamPrefix: void
           - list:
               elements: []
-              elementsYaml: "{{.applications | toJson}}"
+              elementsYaml: "{{.kustomizations | toJson}}"
   template:
     metadata:
       name: "{{.name}}"
