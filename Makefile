@@ -21,7 +21,6 @@ up:
 		-d \
 		k8sage
 	@{ \
-		trap "kill $$LOG_PID" INT EXIT; \
 		docker logs -f k8sage & \
 		LOG_PID=$$!; \
 		while [ $$(docker ps -q -f "name=k8sage" -f "health=healthy" | wc -l) -eq 0 ]; do sleep 1; done; \
