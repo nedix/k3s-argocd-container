@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: keycloak
+
+helmCharts:
+  - name: keycloakx
+    namespace: keycloak
+    releaseName: keycloak
+    repo: https://codecentric.github.io/helm-charts
+    valuesFile: config/values.yaml
+    version: 7.4.0
+
+resources:
+  - resources/ingress.yaml
+  - resources/namespace.yaml
+  - resources/realm-configmap.yaml

@@ -1,7 +1,0 @@
-#!/usr/bin/env sh
-
-set -e
-
-kubectl config set-context --current --namespace=argo-cd
-
-argocd --core app get authentik --refresh

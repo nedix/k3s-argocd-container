@@ -1,0 +1,89 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: keycloak-realm
+
+data:
+  k8sage-realm.json: |
+    {
+      "realm": "k8sage",
+      "enabled": true,
+      "displayName": "k8sage",
+      "sslRequired": "none",
+      "registrationAllowed": false,
+      "loginWithEmailAllowed": true,
+      "duplicateEmailsAllowed": false,
+      "resetPasswordAllowed": true,
+      "editUsernameAllowed": false,
+      "bruteForceProtected": false,
+      "accessTokenLifespan": 300,
+      "clients": [
+        {
+          "clientId": "argocd",
+          "name": "Argo CD",
+          "enabled": true,
+          "protocol": "openid-connect",
+          "publicClient": false,
+          "clientAuthenticatorType": "client-secret",
+          "secret": "k8sage-argocd-oidc",
+          "attributes": {
+            "post.logout.redirect.uris": "http://127.0.0.1##http://127.0.0.1/*"
+          },
+          "redirectUris": [
+            "http://127.0.0.1/auth/callback"
+          ],
+          "webOrigins": [
+            "http://127.0.0.1"
+          ],
+          "standardFlowEnabled": true,
+          "implicitFlowEnabled": false,
+          "directAccessGrantsEnabled": false,
+          "serviceAccountsEnabled": false,
+          "protocolMappers": [
+            {
+              "name": "groups",
+              "protocol": "openid-connect",
+              "protocolMapper": "oidc-group-membership-mapper",
+              "consentRequired": false,
+              "config": {
+                "full.path": "false",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "userinfo.token.claim": "true",
+                "claim.name": "groups"
+              }
+            }
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "name": "argocd-admins",
+          "path": "/argocd-admins"
+        }
+      ],
+      "users": [
+        {
+          "username": "admin",
+          "enabled": true,
+          "email": "admin@k8sage.local",
+          "emailVerified": true,
+          "firstName": "Argo",
+          "lastName": "Admin",
+          "groups": [
+            "/argocd-admins"
+          ],
+          "requiredActions": [
+            "UPDATE_PASSWORD"
+          ],
+          "credentials": [
+            {
+              "type": "password",
+              "value": "admin",
+              "temporary": true
+            }
+          ]
+        }
+      ]
+    }

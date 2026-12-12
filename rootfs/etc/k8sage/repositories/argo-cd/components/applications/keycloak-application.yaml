@@ -2,18 +2,18 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 
 metadata:
-  name: authentik
+  name: keycloak
   namespace: argo-cd
 
 spec:
   project: core
   source:
-    repoURL: git://k8sage/authentik/
+    repoURL: git://k8sage/keycloak/
     targetRevision: HEAD
     path: .
   destination:
     name: in-cluster
-    namespace: authentik
+    namespace: keycloak
   syncPolicy:
     syncOptions:
       - ApplyOutOfSyncOnly=true

@@ -3,13 +3,37 @@ nameOverride: ""
 configs:
   cm:
     kustomize.buildOptions: "--enable-helm --enable-alpha-plugins"
+    url: "http://127.0.0.1"
+    admin.enabled: "false"
+    oidc.config: |
+      name: Keycloak
+      issuer: http://127.0.0.1/keycloak/realms/k8sage
+      clientID: argocd
+      clientSecret: $oidc.keycloak.clientSecret
+      requestedScopes: ["openid", "profile", "email"]
+      refreshTokenThreshold: 2m
+      logoutURL: http://127.0.0.1/keycloak/realms/k8sage/protocol/openid-connect/logout?id_token_hint={{token}}&post_logout_redirect_uri={{logoutRedirectURL}}
+  rbac:
+    policy.default: role:readonly
+    policy.csv: |
+      g, argocd-admins, role:admin
   params:
-    server.basehref: /argo-cd
-    server.rootpath: /argo-cd
-    server.disable.auth: true
     server.insecure: true
   secret:
-    argocdServerAdminPassword: "$2a$12$gV6WUTviCkCt1PmxWKjeme893hZ5EFAOvenpMCwwo4kSuBvcHqrAS"
+    extra:
+      "oidc.keycloak.clientSecret": "k8sage-argocd-oidc"
+
+server:
+  hostNetwork: true
+  dnsPolicy: ClusterFirstWithHostNet
+  deploymentStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+
+dex:
+  enabled: false
 
 redisSecretInit:
   enabled: false

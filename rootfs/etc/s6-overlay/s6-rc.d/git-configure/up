@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-: ${GIT_EMAIL:="k8sage@localhost"}
+: ${GIT_EMAIL:="admin@k8sage.local"}
 : ${GIT_USER:="k8sage"}
 
 {
@@ -32,13 +32,6 @@
 }
 
 {
-    cd /etc/k8sage/repositories/authentik/
-    git init -b main
-    git add .
-    git -c user.name="$GIT_USER" -c user.email="$GIT_EMAIL" commit -m "Initial commit"
-}
-
-{
     cd /etc/k8sage/repositories/config/
     git init -b main
     git add -f applications.yaml
@@ -47,6 +40,13 @@
 
 {
     cd /etc/k8sage/repositories/external-secrets/
+    git init -b main
+    git add .
+    git -c user.name="$GIT_USER" -c user.email="$GIT_EMAIL" commit -m "Initial commit"
+}
+
+{
+    cd /etc/k8sage/repositories/keycloak/
     git init -b main
     git add .
     git -c user.name="$GIT_USER" -c user.email="$GIT_EMAIL" commit -m "Initial commit"

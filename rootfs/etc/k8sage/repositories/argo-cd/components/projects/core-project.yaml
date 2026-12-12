@@ -12,8 +12,8 @@ spec:
     - git://k8sage/argo-events/
     - git://k8sage/argo-rollouts/
     - git://k8sage/argo-workflows/
-    - git://k8sage/authentik/
     - git://k8sage/external-secrets/
+    - git://k8sage/keycloak/
   destinations:
     - namespace: "argo-cd"
       server: "*"
@@ -23,9 +23,9 @@ spec:
       server: "*"
     - namespace: "argo-workflows"
       server: "*"
-    - namespace: "authentik"
-      server: "*"
     - namespace: "external-secrets"
+      server: "*"
+    - namespace: "keycloak"
       server: "*"
   clusterResourceWhitelist:
     - group: "*"

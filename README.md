@@ -44,7 +44,7 @@ Connect to `127.0.0.1:6443` for access to the API
 ### 4. Access the Argo CD GUI
 
 - Navigate to [http://127.0.0.1:80](http://127.0.0.1:80)
-- Optionally sign in with `admin:admin` as the credentials
+- Sign in with `admin:admin` as the credentials
 
 
 [project]: https://hub.docker.com/r/nedix/k8sage

@@ -2,17 +2,17 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 
 metadata:
-  name: authentik-server
+  name: keycloak
 
 spec:
   ingressClassName: traefik
   rules:
     - http:
         paths:
-          - path: /
+          - path: /keycloak
             pathType: Prefix
             backend:
               service:
-                name: authentik-server
+                name: keycloak-http
                 port:
-                  name: http
+                  number: 80

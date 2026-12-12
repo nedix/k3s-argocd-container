@@ -1,0 +1,33 @@
+fullnameOverride: keycloak
+
+http:
+  relativePath: /keycloak
+
+proxy:
+  enabled: true
+  mode: forwarded
+  http:
+    enabled: true
+
+cache:
+  stack: custom
+
+extraEnv: |
+  - name: KC_HOSTNAME
+    value: http://127.0.0.1/keycloak
+  - name: KC_HOSTNAME_STRICT
+    value: "false"
+
+args:
+  - start
+  - --import-realm
+
+extraVolumes: |
+  - name: realm-import
+    configMap:
+      name: keycloak-realm
+
+extraVolumeMounts: |
+  - name: realm-import
+    mountPath: /opt/keycloak/data/import
+    readOnly: true
